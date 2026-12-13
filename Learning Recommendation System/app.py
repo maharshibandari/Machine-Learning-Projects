@@ -2,12 +2,23 @@ import streamlit as st
 import mysql.connector
 from mysql.connector import Error
 
-# Database connection details
+# Database connection details, read from the environment.
+# Copy .env.example to .env, fill it in, and load it before running the app.
+import os
+
+_mysql_password = os.environ.get('MYSQL_PASSWORD')
+if not _mysql_password:
+    raise RuntimeError(
+        'MYSQL_PASSWORD is not set. Copy .env.example to .env, fill in your own '
+        'credentials, and export them (for example `set -a; . ./.env; set +a`) '
+        'before running this app.'
+    )
+
 db_config = {
-    'user': 'root',
-    'password': '***REMOVED***',
-    'host': 'localhost',
-    'database': 'job_data'
+    'user': os.environ.get('MYSQL_USER', 'root'),
+    'password': _mysql_password,
+    'host': os.environ.get('MYSQL_HOST', 'localhost'),
+    'database': os.environ.get('MYSQL_DATABASE', 'job_data'),
 }
 
 def fetch_job_recommendations():

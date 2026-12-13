@@ -1,7 +1,15 @@
 import requests
 
-# NOTE: you must manually set API_KEY below using information retrieved from your IBM Cloud account.
-API_KEY = "***REMOVED***"
+# The API key is read from the environment. Export IBM_CLOUD_API_KEY with your own
+# IBM Cloud key before running this script; see .env.example.
+import os
+
+API_KEY = os.environ.get("IBM_CLOUD_API_KEY")
+if not API_KEY:
+    raise RuntimeError(
+        "IBM_CLOUD_API_KEY is not set. Export your own IBM Cloud API key first, "
+        "for example: export IBM_CLOUD_API_KEY=..."
+    )
 token_response = requests.post('https://iam.cloud.ibm.com/identity/token', data={"apikey":
  API_KEY, "grant_type": 'urn:ibm:params:oauth:grant-type:apikey'})
 mltoken = token_response.json()["access_token"]
