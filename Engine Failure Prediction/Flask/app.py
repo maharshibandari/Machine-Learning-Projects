@@ -18,7 +18,6 @@ def spredict():
 @app.route('/y_predict', methods=['POST'])
 def y_predict():
     x_test = [[int(x) for x in request.form.values()]]
-    print(x_test)
     a = model.predict(x_test)
     pred = a[0]
     if pred == 0:
@@ -29,6 +28,7 @@ def y_predict():
 
 @app.route('/sy_predict', methods=['POST'])
 def sy_predict():
+    # Synthetic demonstration only; these values are not live sensor readings.
     inp1 = []
     inp1.append(random.randint(0, 100))  # id
     inp1.append(random.randint(0, 365))  # cycle
@@ -43,4 +43,4 @@ def sy_predict():
     return render_template('Sensor_predict.html', prediction_text=pred, data=inp1)
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', debug=True)
+    app.run(host='127.0.0.1', debug=False)
